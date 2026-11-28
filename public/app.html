@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#10b981" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta property="og:title" content="Get the LocSho app" />
+    <meta property="og:description" content="Order from your neighbourhood shops. Fast delivery." />
+    <meta property="og:image" content="/icon-512.png" />
+    <title>Get the LocSho app</title>
+    <!--
+      One link for ads: locsho.in/app sends Android to Play Store, iPhone/iPad to App Store,
+      anything else to the web app. Static page (no React bundle) so it is fast.
+      The Meta pixel records the visit before we leave. utm_* on this link are passed on:
+      to Play as the install referrer, to the App Store as the campaign token (ct).
+    -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){
+      n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window,document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init','1675707617305264');
+      fbq('track','PageView');
+    </script>
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f0fdf4; color: #111827; }
+      main { text-align: center; padding: 24px 16px; max-width: 360px; }
+      img { width: 72px; height: 72px; border-radius: 16px; }
+      h1 { font-size: 20px; margin: 16px 0 4px; }
+      p { color: #4b5563; margin: 0 0 20px; }
+      a { display: block; padding: 14px; margin: 10px 0; border-radius: 12px; background: #1aab6d; color: #fff;
+        text-decoration: none; font-weight: 600; }
+      a.secondary { background: #fff; color: #1aab6d; border: 1px solid #1aab6d; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icon-192.png" alt="LocSho" />
+      <h1>Opening LocSho…</h1>
+      <p>If nothing happens, pick your store:</p>
+      <a id="play" href="https://play.google.com/store/apps/details?id=in.locsho.user">Get it on Google Play</a>
+      <a id="ios" href="https://apps.apple.com/in/app/locsho/id6771481950">Download on the App Store</a>
+      <a id="web" class="secondary" href="https://user.locsho.in">Order on the web</a>
+    </main>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var utm = new URLSearchParams();
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+          if (params.get(k)) utm.set(k, params.get(k));
+        });
+        if (!utm.get('utm_source')) utm.set('utm_source', 'locsho_app_link');
+
+        var play = 'https://play.google.com/store/apps/details?id=in.locsho.user&referrer=' +
+          encodeURIComponent(utm.toString());
+        var ct = (params.get('utm_campaign') || params.get('utm_source') || 'app_link').slice(0, 40);
+        var ios = 'https://apps.apple.com/in/app/locsho/id6771481950?ct=' + encodeURIComponent(ct) + '&mt=8';
+        var web = 'https://user.locsho.in/?' + utm.toString();
+
+        document.getElementById('play').href = play;
+        document.getElementById('ios').href = ios;
+        document.getElementById('web').href = web;
+
+        var ua = navigator.userAgent || '';
+        var isAndroid = /android/i.test(ua);
+        // iPadOS reports itself as a Mac; touch support gives it away
+        var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        var os = isAndroid ? 'android' : isIOS ? 'ios' : 'other';
+        var target = isAndroid ? play : isIOS ? ios : web;
+
+        try { fbq('trackCustom', 'AppLinkRedirect', { os: os }); } catch (e) {}
+
+        // Leave once the pixel has actually sent our event (about 0.8 s), never later than 2 s
+        var started = Date.now();
+        function pixelSent() {
+          try {
+            return performance.getEntriesByType('resource').some(function (e) {
+              return e.name.indexOf('facebook.com/tr') !== -1 && e.name.indexOf('AppLinkRedirect') !== -1;
+            });
+          } catch (e) { return false; }
+        }
+        (function go() {
+          if (pixelSent() || Date.now() - started > 2000) {
+            location.replace(target);
+          } else {
+            setTimeout(go, 50);
+          }
+        })();
+      })();
+    </script>
+  </body>
+</html>
