@@ -14,7 +14,7 @@
       One link for ads: locsho.in/app sends Android to Play Store, iPhone/iPad to App Store,
       anything else to the web app. Static page (no React bundle) so it is fast.
       The Meta pixel records the visit before we leave. utm_* on this link are passed on:
-      to Play as the install referrer, to the App Store as the campaign token (ct).
+      to Play as the install referrer, to the App Store as the campaign token (ct, with our provider token pt so App Store Connect shows installs per campaign).
     -->
     <script>
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){
@@ -60,7 +60,7 @@
         var play = 'https://play.google.com/store/apps/details?id=in.locsho.user&referrer=' +
           encodeURIComponent(utm.toString());
         var ct = (params.get('utm_campaign') || params.get('utm_source') || 'app_link').slice(0, 40);
-        var ios = 'https://apps.apple.com/in/app/locsho/id6771481950?ct=' + encodeURIComponent(ct) + '&mt=8';
+        var ios = 'https://apps.apple.com/in/app/locsho/id6771481950?pt=128919940&ct=' + encodeURIComponent(ct) + '&mt=8';
         var web = 'https://user.locsho.in/?' + utm.toString();
 
         document.getElementById('play').href = play;
