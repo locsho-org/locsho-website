@@ -67,7 +67,10 @@
           encodeURIComponent(utm.toString());
         var ct = (params.get('utm_campaign') || params.get('utm_source') || 'app_link').slice(0, 40);
         var ios = 'https://apps.apple.com/in/app/locsho/id6771481950?pt=128919940&ct=' + encodeURIComponent(ct) + '&mt=8';
-        var web = 'https://user.locsho.in/?' + utm.toString();
+        // Keep Meta's click id on the web hop so user.locsho.in can tie checkout and purchase to the ad
+        var webParams = new URLSearchParams(utm.toString());
+        if (params.get('fbclid')) webParams.set('fbclid', params.get('fbclid'));
+        var web = 'https://user.locsho.in/?' + webParams.toString();
 
         document.getElementById('play').href = play;
         document.getElementById('ios').href = ios;
