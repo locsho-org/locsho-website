@@ -4,6 +4,16 @@
       "source": "/r/:code",
       "destination": "https://user.locsho.in/r/:code",
       "permanent": false
+    },
+    {
+      "source": "/qr/:shopId",
+      "destination": "https://user.locsho.in/qr/:shopId",
+      "permanent": false
+    },
+    {
+      "source": "/shop/:id",
+      "destination": "https://user.locsho.in/shop/:id",
+      "permanent": false
     }
   ],
   "rewrites": [
