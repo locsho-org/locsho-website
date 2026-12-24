@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# locsho.in is the LocSho brand site; shops, areas and ordering live on user.locsho.in
+Sitemap: https://locsho.in/sitemap.xml
+Sitemap: https://user.locsho.in/sitemap.xml
