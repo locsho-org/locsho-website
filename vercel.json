@@ -1,5 +1,11 @@
 {
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/",
+      "destination": "/user",
+      "permanent": false
+    },
     {
       "source": "/r/:code",
       "destination": "https://user.locsho.in/r/:code",
@@ -14,11 +20,83 @@
       "source": "/shop/:id",
       "destination": "https://user.locsho.in/shop/:id",
       "permanent": false
+    },
+    {
+      "source": "/shops/:path*",
+      "destination": "https://user.locsho.in/shops/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/in/:path*",
+      "destination": "https://user.locsho.in/in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "https://user.locsho.in/category/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/markets/:path*",
+      "destination": "https://user.locsho.in/markets/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/markets",
+      "destination": "https://user.locsho.in/markets",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "https://user.locsho.in/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "https://user.locsho.in/contact",
+      "permanent": true
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "https://user.locsho.in/llms.txt",
+      "permanent": true
     }
   ],
   "rewrites": [
-    { "source": "/app", "destination": "/app.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/app",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/(user|partner|support|terms|privacy)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(self)"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    }
   ]
 }
-
